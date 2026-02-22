@@ -40,11 +40,13 @@ export function SignUpForm({
     }
 
     try {
+      const redirectUrl =
+        process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
       const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/protected`,
+          emailRedirectTo: `${redirectUrl}/dashboard`,
         },
       });
       if (error) throw error;
