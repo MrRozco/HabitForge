@@ -1,3 +1,4 @@
+// TypeScript// Aesthetic: sleek, calm, peaceful, welcoming – soft neutrals, generous whitespace, gentle transitions
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -9,7 +10,7 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-xl border bg-card text-card-foreground shadow",
+      "rounded-2xl border border-border/70 bg-card text-card-foreground shadow-[0_12px_32px_rgba(15,23,42,0.06)]",
       className,
     )}
     {...props}

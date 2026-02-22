@@ -1,3 +1,4 @@
+// TypeScript// Aesthetic: sleek, calm, peaceful, welcoming – soft neutrals, generous whitespace, gentle transitions
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,11 @@ const ThemeSwitcher = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size={"sm"}>
+        <Button
+          variant="ghost"
+          size={"sm"}
+          className="rounded-full border border-border/60 bg-background/80"
+        >
           {theme === "light" ? (
             <Sun
               key="light"
