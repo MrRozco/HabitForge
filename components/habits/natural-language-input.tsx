@@ -29,8 +29,8 @@ export function NaturalLanguageInput({ onParsed }: NaturalLanguageInputProps) {
 
     startTransition(async () => {
       const result = await parseHabitInput(text.trim());
-      if (!result.success || !result.data) {
-        toast(result.message ?? "Unable to parse habit.");
+      if (!result.data) {
+        toast("Unable to parse habit.");
         return;
       }
       onParsed(result.data);
