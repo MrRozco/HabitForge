@@ -180,14 +180,26 @@ export async function getWeeklyInsights() {
     return { success: false, message: "Please sign in." } as const;
   }
 
-  const { data: habits } = await supabase.from("habits").select("*");
+  const { data: habits } = await supabase
+    .from("habits")
+    .select("id, name, description, frequency, target_days, reminder_time");
   const { data: completions } = await supabase
     .from("completions")
-    .select("*");
+    .select("habit_id, completed_at");
+
+  const cutoff = new Date();
+  cutoff.setDate(cutoff.getDate() - 60);
+
+  const trimmedCompletions = (completions ?? []).filter((completion) => {
+    const parsed = new Date(completion.completed_at);
+    return !Number.isNaN(parsed.getTime()) && parsed >= cutoff;
+  });
+
+  const trimmedHabits = (habits ?? []).slice(0, 25);
 
   const prompt = `You are a calm weekly coach. Given habits and completions, return JSON with: title, summary, suggestions (array). Provide supportive, gentle language.\n\nHabits: ${JSON.stringify(
-    habits ?? [],
-  )}\n\nCompletions: ${JSON.stringify(completions ?? [])}`;
+    trimmedHabits,
+  )}\n\nCompletions (last 60 days): ${JSON.stringify(trimmedCompletions)}`;
 
   return callGrok(prompt, insightsSchema);
 }
